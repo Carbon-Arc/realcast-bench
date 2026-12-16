@@ -1,0 +1,19 @@
+License for benchmark results and RealCast-bench research article.
+
+Copyright 2026 Carbon Arc Corporation.
+
+The benchmark results published in this repository (the RealCast-bench
+leaderboard and per-task scores) and the RealCast-bench research article are
+licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt the results and research article for any purpose,
+provided you give appropriate credit to Carbon Arc Corporation, provide a link
+to the license, and indicate if changes were made.
+
+The results are model performance metrics only. They do not include, and this
+license does not grant any rights in, the underlying panels or any other data
+derived from the Carbon Arc platform.
+
+The source code in this repository is licensed separately under the Apache
+License, Version 2.0 (see LICENSE).
