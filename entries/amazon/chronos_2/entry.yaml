@@ -1,0 +1,27 @@
+org: amazon
+model: chronos_2
+version: "0.1.0"
+display_name: Chronos-2
+# Weights and the chronos-forecasting code are both Apache-2.0.
+license_id: apache-2.0
+license_url: https://huggingface.co/amazon/chronos-2
+commercial_use: "yes"
+# Chronos-2 takes past and known-future covariates natively; this entry runs it target-only.
+# Declaring covariate support means the adapter must pass them through the model's own slot, so
+# it is a deliberate second step.
+supports_past_covariates: false
+supports_future_covariates: false
+params: "120M"
+# The model card names the training data (a subset of Chronos Datasets and GIFT-Eval Pretrain, plus
+# synthetic series) but gives no end date. The date below is the day the weights were published on
+# Hugging Face (commit 95a9710e, "Add model weights and config"): an upper bound, not the
+# developer's statement. It falls one month into the benchmark's test year (2025-10 to 2026-09).
+training_data_cutoff: "2025-10-30"
+cutoff_evidence_url: https://huggingface.co/amazon/chronos-2/commit/95a9710e2596287d08352589f42634fa5abdf0a7
+# The adapter imports the chronos package; the image needs the locked dependency set that has it.
+extras: [chronos]
+weights:
+  source: huggingface
+  repo: amazon/chronos-2
+  revision: "29ec3766d36d6f73f0696f85560a422f50e8498c"
+  size_bytes: 478000000      # model.safetensors 477,930,472 + config.json, the card and .gitattributes
