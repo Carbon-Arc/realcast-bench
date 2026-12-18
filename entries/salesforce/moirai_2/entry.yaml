@@ -1,0 +1,26 @@
+org: salesforce
+model: moirai_2
+version: "0.1.0"
+display_name: Moirai-2.0
+organization: Salesforce
+# Weights are CC-BY-NC-4.0 (the model card's licence); the code, uni2ts, is Apache-2.0.
+license_id: CC-BY-NC-4.0
+license_url: https://creativecommons.org/licenses/by-nc/4.0/
+commercial_use: "no"
+supports_past_covariates: false
+supports_future_covariates: false
+params: "11M"
+# The model card names the training data (a subset of GIFT-Eval Pretrain and Train, mixup of Chronos
+# datasets, KernelSynth series and internal Salesforce data) but gives no end date. The date below is the
+# day the weights were first pushed to Hugging Face (commit f2ed354d, "Push model using
+# huggingface_hub"): an upper bound, not the developer's statement. It falls before the benchmark's test
+# year (2025-09-29 to 2026-09-30).
+training_data_cutoff: "2025-08-06"
+cutoff_evidence_url: https://huggingface.co/Salesforce/moirai-2.0-R-small/commit/f2ed354ddbca961d7aa80b741f35bbd6e422e9b7
+# The adapter imports the uni2ts package; the image needs the locked dependency set that has it.
+extras: [moirai]
+weights:
+  source: huggingface
+  repo: Salesforce/moirai-2.0-R-small
+  revision: "30f43ff08c8494f4943ae1521e9d4e94a0fbb389"
+  size_bytes: 45600000      # model.safetensors 45,557,824 + config.json, the card and .gitattributes
