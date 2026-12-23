@@ -1,7 +1,8 @@
 org: amazon
 model: chronos_3_cov
-version: "0.1.0"
-display_name: Chronos-3
+version: "0.1.1"
+# The covariate row reads like Chronos-2's: its own row, beside the target-only "Chronos-3".
+display_name: Chronos-3 + past & calendar covariates
 # How the organization reads on the board, where this model's other rows already say AWS.
 organization: AWS
 # Weights and the chronos-forecasting code are both Apache-2.0.
