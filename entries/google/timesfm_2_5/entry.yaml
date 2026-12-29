@@ -1,0 +1,29 @@
+org: google
+model: timesfm_2_5
+version: "0.1.0"
+display_name: TimesFM-2.5
+# How the organization reads on the board.
+organization: Google
+# Weights and the timesfm code are both Apache-2.0.
+license_id: Apache-2.0
+license_url: https://www.apache.org/licenses/LICENSE-2.0
+commercial_use: "yes"
+# TimesFM-2.5 has no covariate input in the network. The package's one covariate route fits a separate
+# linear regression on known-future covariates outside the pretrained model; it is not used, so this
+# entry runs target-only.
+supports_past_covariates: false
+supports_future_covariates: false
+params: "200M"
+# No developer statement of the training data's end date has been found for this entry. The date below is
+# the day the weights file at the pinned commit (model.safetensors) first appeared on Hugging Face
+# (commit d418f3e8, "Refreshed model with speed optimizations."): an upper bound, not the developer's
+# statement. It falls inside the benchmark's test year (2025-10 to 2026-09).
+training_data_cutoff: "2025-10-01"
+cutoff_evidence_url: https://huggingface.co/google/timesfm-2.5-200m-pytorch/commit/d418f3e8a8fa79d655b391c158f0ee8d68fe68c9
+# The adapter imports the timesfm package; the image needs a locked dependency set that has it.
+extras: [timesfm]
+weights:
+  source: huggingface
+  repo: google/timesfm-2.5-200m-pytorch
+  revision: "1d952420fba87f3c6dee4f240de0f1a0fbc790e3"
+  size_bytes: 925185594      # model.safetensors 925,181,104 + config.json, the card and .gitattributes

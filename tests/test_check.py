@@ -115,6 +115,8 @@ def test_weights_dir_reaches_setup_only_when_declared(tmp_path):
     (lambda y: y + _HF.replace("400000000", "0"), "weights.size_bytes"),
     (lambda y: y + _HF.replace("400000000", "10737418241"), "10 GB"),
     (lambda y: y + "weights:\n  url: https://x/y.safetensors\n  sha256: " + "a" * 64 + "\n", "weights.source"),
+    (lambda y: y + 'organization: ""\n', "`organization`"),
+    (lambda y: y + "organization: 7\n", "`organization`"),
 ])
 def test_bad_entry_yaml_is_reported(tmp_path, edit, msg):
     d = _entry(tmp_path, yaml_text=edit(_YAML))
@@ -123,6 +125,11 @@ def test_bad_entry_yaml_is_reported(tmp_path, edit, msg):
 
 def test_good_entry_yaml_passes(tmp_path):
     d = _entry(tmp_path, yaml_text=_YAML + _HF)
+    assert check_entry(d / "entry.yaml") == []
+
+
+def test_an_entry_may_say_how_its_organization_reads_on_the_board(tmp_path):
+    d = _entry(tmp_path, yaml_text=_YAML + "organization: Acme Labs\n")
     assert check_entry(d / "entry.yaml") == []
 
 

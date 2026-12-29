@@ -2,7 +2,9 @@ org: your-org
 model: your-model
 version: "0.1.0"
 display_name: Your Model
-license_id: apache-2.0
+# Optional: how your organization reads on the leaderboard. The `org` folder name is used if omitted.
+# organization: Your Org
+license_id: Apache-2.0
 license_url: https://www.apache.org/licenses/LICENSE-2.0
 commercial_use: "yes"          # yes | no | restricted
 supports_past_covariates: false
@@ -12,7 +14,7 @@ params: "100M"
 # A date needs a link to the model card or paper that states it.
 training_data_cutoff: "2025-06-30"
 cutoff_evidence_url: https://huggingface.co/your-org/your-model
-# Optional: dependency sets the image must carry, each a locked set kept by the harness team
+# Optional: dependency sets the image must carry, each a locked set kept by the maintainers
 # (see docs/submitting.md). Omit for a model whose imports the base image already has.
 # extras: [chronos]
 # Omit `weights` for a model that needs none. Otherwise: a Hugging Face repo at ONE commit.

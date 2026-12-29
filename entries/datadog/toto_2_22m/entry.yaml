@@ -1,0 +1,29 @@
+org: datadog
+model: toto_2_22m
+version: "0.1.0"
+display_name: Toto-2.0-22M
+# How the organization reads on the board.
+organization: Datadog
+# Weights (the model card's licence) and the toto-2 code are both Apache-2.0.
+license_id: Apache-2.0
+license_url: https://www.apache.org/licenses/LICENSE-2.0
+commercial_use: "yes"
+# This entry runs Toto 2.0 target-only. The toto-2 package says exogenous-variable support is planned
+# for a later release, so no covariate slot is declared.
+supports_past_covariates: false
+supports_future_covariates: false
+params: "22M"
+# No developer statement of the training data's end date has been found for this entry. The date below is
+# the day the weights file at the pinned commit (model.safetensors) first appeared on Hugging Face
+# (commit 3affccf3, "Push model using huggingface_hub."): an upper bound, not the developer's statement.
+# It falls inside the benchmark's test year (2025-10 to 2026-09).
+training_data_cutoff: "2026-04-14"
+cutoff_evidence_url: https://huggingface.co/Datadog/Toto-2.0-22m/commit/3affccf372ff82f5d200ac76fad3dbcdeb64299a
+# The adapter imports the toto2 package (toto-2 on PyPI, Python 3.12 or later); the image needs the
+# locked dependency set that has it.
+extras: [toto]
+weights:
+  source: huggingface
+  repo: Datadog/Toto-2.0-22m
+  revision: "685e4ae3e2be8d8998025e53dd98e7fdcb296a89"
+  size_bytes: 88813882       # every file at the commit: model.safetensors 87,669,368 + config.json, the card, .gitattributes and three card images (the images are skipped when staging)

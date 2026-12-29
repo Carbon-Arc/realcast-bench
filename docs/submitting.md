@@ -12,7 +12,9 @@
 fetches that commit, checks it and stages it, so what a reviewer approves is exactly what
 runs. Use `safetensors`, at most 10 GB in total. Your adapter receives the staged directory as
 `setup(device, weights_dir)`; load only from it. Pickled artifacts (`.pkl`, `.pt`, `.pth`, `.ckpt`) are
-not accepted.
+not accepted. If the repo also holds another export of the same checkpoint beside the `safetensors`
+file (`.ckpt`, `.pt`, `.pth`, `.bin`, `.onnx`), that file is left out of the staged copy, so the adapter
+must load the `safetensors` file; a repo with no `safetensors` file is refused.
 
 Before opening a PR, run `pip install -e .` and
 `python -m realcast_bench.check entries/<org>/<model>/adapter.py` (add `--weights DIR`
@@ -27,14 +29,15 @@ whole review image from loading, so run it.
 |---|---|
 | `org`, `model`, `version` | Match the folder names |
 | `display_name` | Leaderboard name |
-| `license_id`, `license_url` | Licence of code and weights |
+| `organization` | Optional. How your organization reads on the leaderboard (`AWS`); the `org` folder name is used when omitted |
+| `license_id`, `license_url` | Licence of code and weights. Both go on the leaderboard as written: prefer the SPDX spelling (`Apache-2.0`) and a link to the licence text |
 | `commercial_use` | `yes`, `no` or `restricted` |
 | `supports_past_covariates`, `supports_future_covariates` | Booleans, see protocol |
 | `weights.source`, `weights.repo`, `weights.revision` | `huggingface`, the repo id, and a full 40-character commit SHA (not a branch or tag) |
 | `weights.size_bytes` | Total size of the files to stage; at most 10 GB (10 * 1024^3 bytes) |
 | `training_data_cutoff`, `cutoff_evidence_url` | Last day of training data (ISO date, or `none`), and a link that states it. Used to decide which questions a model may be scored on |
 | `params` | Parameter count, free text |
-| `extras` | Optional list of dependency sets the image must carry, e.g. `[chronos]` (at most 3; never `core`, which is always installed). Each name selects a locked, hash-pinned set kept by the harness team. A name with no lock fails the image build with the list of locks that exist. Omit it if the base image already has everything your adapter imports; there is no network in the sandbox, so nothing can be installed at run time |
+| `extras` | Optional list of dependency sets the image must carry, e.g. `[chronos]` (at most 3; never `core`, which is always installed). Each name selects a locked, hash-pinned set: one that already exists, or one a maintainer adds under `locks/` in your pull request (list the packages you need in the PR description and they will lock and review them). A name with no lock fails the image build with the list of locks that exist. Omit it if the base image already has everything your adapter imports; there is no network in the sandbox, so nothing can be installed at run time |
 
 ## How an entry is run
 

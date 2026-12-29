@@ -1,0 +1,29 @@
+org: theforecastingcompany
+model: t0_gamma
+version: "0.1.0"
+display_name: t0-gamma
+# How the organization reads on the board.
+organization: The Forecasting Company
+# Weights and the tfc-t0 code are both Apache-2.0.
+license_id: Apache-2.0
+license_url: https://www.apache.org/licenses/LICENSE-2.0
+commercial_use: "yes"
+# t0-gamma takes past-only and known-future covariates natively; this entry runs it target-only.
+# The covariate counterpart, on the same weights, is theforecastingcompany/t0_gamma_cov.
+supports_past_covariates: false
+supports_future_covariates: false
+params: "256M"
+# No developer statement of the training data's end date has been found for this entry. The date below is
+# the day the weights file at the pinned commit (model.safetensors) first appeared on Hugging Face
+# (commit e08aee08, "t0-gamma"): an upper bound, not the developer's statement. It falls after the end of
+# the benchmark's test year (2025-10 to 2026-09).
+training_data_cutoff: "2026-10-15"
+cutoff_evidence_url: https://huggingface.co/theforecastingcompany/t0-gamma/commit/e08aee083778f1f32da4974c0a34276776a35c52
+# The adapter imports the t0 package: tfc-t0 with its PyTorch runtime, at >= 0.6.0 (the first runtime
+# that reads this checkpoint's layout).
+extras: [t0]
+weights:
+  source: huggingface
+  repo: theforecastingcompany/t0-gamma
+  revision: "e08aee083778f1f32da4974c0a34276776a35c52"
+  size_bytes: 1022523416     # model.safetensors 1,022,492,908 + config.json, licence, notice, card and .gitattributes

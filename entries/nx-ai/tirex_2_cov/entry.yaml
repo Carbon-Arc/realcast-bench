@@ -1,0 +1,35 @@
+org: nx-ai
+model: tirex_2_cov
+version: "0.1.0"
+display_name: TiRex-2
+# How the organization reads on the board.
+organization: NXAI
+# Weights (the model card's `license`, and the LICENSE and NOTICE files in the weights repo) and the
+# tirex-2 code are both Apache-2.0.
+license_id: Apache-2.0
+license_url: https://www.apache.org/licenses/LICENSE-2.0
+commercial_use: "yes"
+# TiRex-2 takes past and known-future covariates natively. This entry passes both through the model's
+# own slots (the `past_covariates` and `future_covariates` of each series' `TimeseriesType`), and is
+# the covariate counterpart of nx-ai/tirex_2, which runs the same weights target-only.
+supports_past_covariates: true
+supports_future_covariates: true
+params: "83M"
+# No developer statement of the training data's end date has been found for this entry. The date below is
+# the day the weights file at the pinned commit (model.safetensors) first appeared on Hugging Face
+# (commit f874018d, "Upload 2 files (#2)"): an upper bound, not the developer's statement. It falls after
+# the end of the benchmark's test year (2025-10 to 2026-09).
+training_data_cutoff: "2026-10-06"
+cutoff_evidence_url: https://huggingface.co/NX-AI/TiRex-2/commit/f874018d127a6c42ee270df9603d860e299a6345
+# The adapter imports the tirex2 package (tirex-2 0.4.0 in the published evaluation): the `tirex2`
+# dependency set, shared with nx-ai/tirex_2.
+extras: [tirex2]
+weights:
+  source: huggingface
+  repo: NX-AI/TiRex-2
+  revision: "30788a311699acba7e6393ad9700ea7b7cb9bb2d"
+  # Every file at the commit: model.safetensors 330,038,664 + model.ckpt 380,613,375 + model.onnx 406,587,026
+  # + tirex.svg 54,927 + LICENSE 10,173 + README.md 5,521 + config.json 1,639 + .gitattributes 1,519
+  # + model-config.yaml 1,204 + NOTICE 248. The adapter reads only config.json and model.safetensors
+  # (330,040,303 bytes together); model.ckpt is a torch pickle and model.onnx an ONNX export, neither is loaded.
+  size_bytes: 1117314296

@@ -75,6 +75,8 @@ def check_entry(yaml_path: Path) -> list[str]:
         folder = yaml_path.parent
         if folder.parent.parent.name == "entries" and (org, model) != (folder.parent.name, folder.name):
             problems.append(f"entry.yaml says {org}/{model} but the folder is {folder.parent.name}/{folder.name}")
+    if "organization" in meta and (not isinstance(meta["organization"], str) or not meta["organization"].strip()):
+        problems.append("`organization`, when given, must be a non-empty string")
     use = meta.get("commercial_use")
     if isinstance(use, str) and use.lower() not in _COMMERCIAL:
         problems.append(f"commercial_use must be one of {sorted(_COMMERCIAL)}, got {use!r}")
@@ -97,8 +99,8 @@ _EXTRA = re.compile(r"^[a-z][a-z0-9_]{0,30}$")
 def _check_extras(extras: object) -> list[str]:
     """`extras` names the dependency sets the image must carry for this model, e.g. `[chronos]`.
 
-    Each name picks a locked, hash-pinned dependency set that the harness team maintains; a name
-    with no lock fails the image build, not this check (the locks live in a private repo). `core`
+    Each name picks a locked, hash-pinned dependency set that the maintainers keep; a name
+    with no lock fails the image build, not this check (the locks are not in this package). `core`
     is always installed, so it is not listed. Hyphens and commas are not allowed in a name: a lock
     file is named by joining the names with hyphens.
     """

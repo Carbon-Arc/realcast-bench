@@ -1,0 +1,28 @@
+org: theforecastingcompany
+model: t0_alpha
+version: "0.1.0"
+display_name: t0-alpha
+# How the organization reads on the board.
+organization: The Forecasting Company
+# Weights and the tfc-t0 code are both Apache-2.0.
+license_id: Apache-2.0
+license_url: https://www.apache.org/licenses/LICENSE-2.0
+commercial_use: "yes"
+# t0-alpha takes past-only and known-future covariates natively; this entry runs it target-only.
+# The covariate counterpart, on the same weights, is theforecastingcompany/t0_alpha_cov.
+supports_past_covariates: false
+supports_future_covariates: false
+params: "102M"
+# No developer statement of the training data's end date has been found for this entry. The date below is
+# the day the weights file at the pinned commit (model.safetensors) first appeared on Hugging Face
+# (commit 74192784, "t0-alpha"): an upper bound, not the developer's statement. It falls after the end of
+# the benchmark's test year (2025-10 to 2026-09).
+training_data_cutoff: "2026-10-15"
+cutoff_evidence_url: https://huggingface.co/theforecastingcompany/t0-alpha/commit/741927847fe02367624749bb9290b2f09f128e7d
+# The adapter imports the t0 package: tfc-t0 with its PyTorch runtime.
+extras: [t0]
+weights:
+  source: huggingface
+  repo: theforecastingcompany/t0-alpha
+  revision: "741927847fe02367624749bb9290b2f09f128e7d"
+  size_bytes: 410770218     # model.safetensors 406,601,492 + config.json, licence, notice, card and three card images (not staged)

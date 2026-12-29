@@ -1,0 +1,32 @@
+org: h2oai
+model: timeh2o_v1_cov
+version: "0.1.0"
+display_name: TimeH2O-v1
+# How the organization reads on the board.
+organization: H2O.ai
+# Weights are under the H2O Model Non-Commercial Licence v1.0 (the model card's `license_name`, and the
+# LICENSE file in the weights repo). The repo is gated: the licence is accepted once on Hugging Face.
+license_id: h2o-model-non-commercial-licence-v1.0
+license_url: https://huggingface.co/h2oai/timeh2o-v1/blob/main/LICENSE
+commercial_use: "no"
+# TimeH2O-v1 takes known-future covariates natively and has no past-covariate input (h2ofm checks
+# `past_covariates` and then ignores them). This entry passes the known-future (calendar) columns
+# through the model's own slot, the `future_covariates` of `forecast_many`, and declares that slot only.
+# It is the covariate counterpart of h2oai/timeh2o_v1, which runs the same weights target-only.
+supports_past_covariates: false
+supports_future_covariates: true
+params: "108M"
+# No developer statement of the training data's end date has been found for this entry (the model card is
+# behind the repo's gate). The date below is the day the pinned weights commit was made on Hugging Face
+# (commit 1310be78; the repo was created 2026-10-22): an upper bound, not the developer's statement. It
+# falls after the end of the benchmark's test year (2025-10 to 2026-09).
+training_data_cutoff: "2026-10-27"
+cutoff_evidence_url: https://huggingface.co/h2oai/timeh2o-v1/commit/1310be782553943a4c520d2810a98ce8f56b2709
+# The adapter imports the h2ofm package (0.43.1 in the published evaluation; Python >= 3.12): the
+# `timeh2o` dependency set, shared with h2oai/timeh2o_v1.
+extras: [timeh2o]
+weights:
+  source: huggingface
+  repo: h2oai/timeh2o-v1
+  revision: "1310be782553943a4c520d2810a98ce8f56b2709"
+  size_bytes: 435130161      # model.safetensors 435,111,800 + LICENSE 12,391 + README.md 3,985 + config.json 466 + .gitattributes 1,519

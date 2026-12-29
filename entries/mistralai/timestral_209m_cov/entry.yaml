@@ -1,0 +1,32 @@
+org: mistralai
+model: timestral_209m_cov
+version: "0.1.0"
+display_name: Timestral-209M
+# How the organization reads on the board.
+organization: Mistral AI
+# Weights: "Modified MIT" (the model card's name for it; the card's licence field says "other"). The
+# licence grants no rights to a company whose global consolidated monthly revenue exceeds $20 million,
+# so commercial use depends on who the licensee is: restricted. The timestral code is Apache-2.0.
+license_id: Modified MIT
+license_url: https://huggingface.co/mistralai/Timestral-209M/blob/main/LICENSE
+commercial_use: "restricted"
+# Timestral takes past-only and known-future covariates natively. This entry passes both through the
+# model's own slots (`past_covariates` and `known_covariates` of `forecast`), and is the covariate
+# counterpart of mistralai/timestral_209m, which runs the same weights target-only.
+supports_past_covariates: true
+supports_future_covariates: true
+params: "209M"
+# No developer statement of the training data's end date has been found for this entry. The date below is
+# the day the weights file at the pinned commit (model.safetensors) first appeared on Hugging Face
+# (commit 7394bc19, "Super-squash branch 'main' using huggingface_hub"): an upper bound, not the
+# developer's statement. It falls after the end of the benchmark's test year (2025-10 to 2026-09).
+training_data_cutoff: "2026-10-15"
+cutoff_evidence_url: https://huggingface.co/mistralai/Timestral-209M/commit/7394bc19c4b48dfb9c0872689eed058d3216331a
+# The adapter imports the timestral package: the `timestral` dependency set, shared with
+# mistralai/timestral_209m.
+extras: [timestral]
+weights:
+  source: huggingface
+  repo: mistralai/Timestral-209M
+  revision: "9874d252ab0aae16f7f7c999f98f98d6ad7d8365"
+  size_bytes: 837284550      # model.safetensors 837,271,648 + config.json, the licence, the card, its image and .gitattributes

@@ -1,0 +1,14 @@
+org: carbonarc
+model: seasonal_naive
+version: "0.1.0"
+display_name: Seasonal naive (reference)
+license_id: apache-2.0
+license_url: https://www.apache.org/licenses/LICENSE-2.0
+commercial_use: "yes"
+supports_past_covariates: false
+supports_future_covariates: false
+params: "0"
+# No training data: the forecast is computed from each context alone.
+training_data_cutoff: "none"
+cutoff_evidence_url: https://github.com/Carbon-Arc/realcast-bench/blob/main/entries/carbonarc/seasonal_naive/adapter.py
+# No `weights`: this model needs none.

@@ -1,0 +1,31 @@
+org: google
+model: timesfm_3_cov
+version: "0.1.0"
+display_name: TimesFM-3.0
+# How the organization reads on the board.
+organization: Google
+# Weights: the TimesFM Non-Commercial License v1.0 (the model card's licence, `LICENSE` in the weights
+# repo). The timesfm code is Apache-2.0.
+license_id: timesfm-non-commercial-license-v1.0
+license_url: https://huggingface.co/google/timesfm-3.0-pytorch/blob/43046b85ec22d584a13f8098c2ed39c889e129c2/LICENSE
+commercial_use: "no"
+# TimesFM-3.0 takes past and known-future covariates natively. This entry passes both through the
+# model's own slots (`past_only_covariates` and `past_future_covariates` of `predict_batch`), and is
+# the covariate counterpart of google/timesfm_3, which runs the same weights target-only.
+supports_past_covariates: true
+supports_future_covariates: true
+params: "300M"
+# No developer statement of the training data's end date has been found for this entry. The date below is
+# the day the weights file at the pinned commit (model.safetensors) first appeared on Hugging Face
+# (commit 6455822f, "Upload TimesFM 3.0 PyTorch model weights and config"): an upper bound, not the
+# developer's statement. It falls inside the benchmark's test year (2025-10 to 2026-09).
+training_data_cutoff: "2026-08-24"
+cutoff_evidence_url: https://huggingface.co/google/timesfm-3.0-pytorch/commit/6455822fd4703713f3bf9cb2845f7ba51dc65250
+# The adapter imports the timesfm package at >= 3.0 (its `timesfm3` module): the `timesfm` dependency
+# set, shared with google/timesfm_3.
+extras: [timesfm]
+weights:
+  source: huggingface
+  repo: google/timesfm-3.0-pytorch
+  revision: "43046b85ec22d584a13f8098c2ed39c889e129c2"
+  size_bytes: 1322910322     # model.safetensors 1,322,898,824 + LICENSE, config.json, the card and .gitattributes
