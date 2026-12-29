@@ -1,0 +1,26 @@
+org: abel-lab
+model: simons_297m
+version: "0.1.0"
+display_name: Simons-297M
+# Weights: OpenMDW-1.1 (use without restriction; keep the licence and notices if redistributing; no
+# terms on outputs). The simons-forecasting code is Apache-2.0.
+license_id: openmdw-1.1
+license_url: https://huggingface.co/abel-lab/Simons-297M/blob/main/LICENSE
+commercial_use: "yes"
+# The model supports known-future covariates; this first entry runs it target-only. Declaring covariate
+# support means the adapter must pass them through the model's own slot, so it is a deliberate second step.
+supports_past_covariates: false
+supports_future_covariates: false
+params: "297M"
+# The model card: "the real training data ends in October 2026, and most datasets end earlier". That is
+# AFTER the benchmark's test windows (2025-10 to 2026-09), so this model cannot be placed in the tier of
+# models trained before the test period. The end of October is used as the upper bound.
+training_data_cutoff: "2026-10-31"
+cutoff_evidence_url: https://huggingface.co/abel-lab/Simons-297M
+# The adapter imports the simons package; the image needs a locked dependency set that has it.
+extras: [simons]
+weights:
+  source: huggingface
+  repo: abel-lab/Simons-297M
+  revision: "0108e3079075f2f6beb8b30f94130fa495de37e4"
+  size_bytes: 1189000000     # model.safetensors 1,188,934,440 + config, licence, notice and card; images are skipped
